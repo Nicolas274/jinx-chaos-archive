@@ -12,7 +12,7 @@ Não há instalação de dependências, build ou backend.
 
 ## Funcionalidades
 
-- Abertura cinematográfica com letreiro neon, míssil e explosão; opção para pular.
+- Página inicial exibida diretamente, sem animação de abertura.
 - Layout responsivo e navegação por seções.
 - História com alternância entre a versão de *Arcane* e a biografia do universo original de League of Legends.
 - Abas interativas para a passiva e as habilidades Q, W, E e R.
@@ -41,7 +41,7 @@ As descrições das habilidades são resumos informativos e evitam valores numé
 
 ## Créditos e propriedade intelectual
 
-Este é um projeto de fã, sem afiliação ou endosso da Riot Games ou da Netflix. League of Legends, Jinx, Arcane e suas artes/logos pertencem aos respectivos titulares. As splash arts e ícones são carregados da CDN pública Data Dragon da Riot Games; o retrato de Arcane usa uma imagem de wallpaper hospedada pelo UHDpaper. As fontes Cinzel e Rajdhani são servidas pelo Google Fonts.
+Este é um projeto de fã, sem afiliação ou endosso da Riot Games ou da Netflix. League of Legends, Jinx, Arcane e suas artes/logos pertencem aos respectivos titulares. As splash arts e ícones são carregados da CDN pública Data Dragon da Riot Games; os retratos de Arcane usam uma imagem externa hospedada pelo i.blogs.es. As fontes Cinzel e Rajdhani são servidas pelo Google Fonts.
 
 Referências consultadas:
 

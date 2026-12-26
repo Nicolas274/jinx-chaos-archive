@@ -1,28 +1,7 @@
 const DDragon = 'https://ddragon.leagueoflegends.com/cdn/16.24.1';
 
-// Intro: o letreiro acende, o míssil cruza a parede e a página é revelada.
-const intro = document.getElementById('intro');
-const skipIntro = document.getElementById('skipIntro');
+// Movimento reduzido: desativa a rolagem inercial quando solicitado pelo sistema.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let introFinished = false;
-const introTimers = [];
-function finishIntro() {
-  if (introFinished) return;
-  introFinished = true;
-  introTimers.forEach(window.clearTimeout);
-  document.body.classList.add('is-ready');
-  intro.classList.add('intro--exit');
-  window.setTimeout(() => intro.remove(), 950);
-}
-if (reducedMotion) {
-  finishIntro();
-} else {
-  introTimers.push(window.setTimeout(() => document.getElementById('neonSign')?.classList.add('lit'), 180));
-  introTimers.push(window.setTimeout(() => intro.classList.add('intro--launch'), 650));
-  introTimers.push(window.setTimeout(() => intro.classList.add('intro--boom'), 1550));
-  introTimers.push(window.setTimeout(finishIntro, 2750));
-}
-skipIntro.addEventListener('click', finishIntro);
 
 // Rolagem com inércia natural (respeita a preferência por movimento reduzido).
 if (!reducedMotion && window.Lenis) {
