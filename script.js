@@ -5,9 +5,11 @@ const intro = document.getElementById('intro');
 const skipIntro = document.getElementById('skipIntro');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let introFinished = false;
+const introTimers = [];
 function finishIntro() {
   if (introFinished) return;
   introFinished = true;
+  introTimers.forEach(window.clearTimeout);
   document.body.classList.add('is-ready');
   intro.classList.add('intro--exit');
   window.setTimeout(() => intro.remove(), 950);
@@ -15,12 +17,29 @@ function finishIntro() {
 if (reducedMotion) {
   finishIntro();
 } else {
-  window.setTimeout(() => document.getElementById('neonSign').classList.add('lit'), 420);
-  window.setTimeout(() => intro.classList.add('intro--launch'), 1550);
-  window.setTimeout(() => intro.classList.add('intro--boom'), 2450);
-  window.setTimeout(finishIntro, 3450);
+  introTimers.push(window.setTimeout(() => document.getElementById('neonSign')?.classList.add('lit'), 180));
+  introTimers.push(window.setTimeout(() => intro.classList.add('intro--launch'), 650));
+  introTimers.push(window.setTimeout(() => intro.classList.add('intro--boom'), 1550));
+  introTimers.push(window.setTimeout(finishIntro, 2750));
 }
 skipIntro.addEventListener('click', finishIntro);
+
+// Rolagem com inércia natural (respeita a preferência por movimento reduzido).
+if (!reducedMotion && window.Lenis) {
+  const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true, wheelMultiplier: 0.9, touchMultiplier: 1.15, lerp: 0.085 });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+}
+
+// Indicador discreto de progresso da página.
+const scrollProgress = document.getElementById('scrollProgress');
+function updateScrollProgress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = max > 0 ? window.scrollY / max : 0;
+  if (scrollProgress) scrollProgress.style.transform = `scaleX(${progress})`;
+}
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+updateScrollProgress();
 
 // Menu responsivo.
 const menuToggle = document.getElementById('menuToggle');

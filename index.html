@@ -12,43 +12,28 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Intro cinematográfica: parede de madeira, neon e míssil -->
-  <div class="intro" id="intro" aria-label="Abertura animada Jinx">
-    <div class="intro-wall">
-      <div class="wall-grain"></div>
-      <div class="wall-stencil stencil-one">NO RULES</div>
-      <div class="wall-stencil stencil-two">♥  CHAOS  ♥</div>
-      <div class="wall-scratch scratch-one"></div>
-      <div class="wall-scratch scratch-two"></div>
-      <div class="neon-sign" id="neonSign">
-        <span class="neon-top">THE LOOSE CANNON</span>
-        <span class="neon-word">JINX</span>
-        <span class="neon-bottom">LET THE CITY BURN</span>
+  <!-- Abertura: arquivo policial de Zaun -->
+  <div class="intro" id="intro" aria-label="Abertura do Chaos Archive">
+    <div class="intro-screen">
+      <div class="intro-grid"></div>
+      <div class="intro-scanline"></div>
+      <div class="intro-card" id="neonSign">
+        <div class="intro-card-top"><span>ZAUN // POLICE DEPARTMENT</span><span>CASE Nº 0222</span></div>
+        <div class="intro-card-photo"><img src="assets/jinx-mugshot.png" alt="Retrato de identificação de Jinx" /></div>
+        <div class="intro-card-bottom"><span>SUBJECT: <b>JINX</b></span><strong>CHAOS ARCHIVE</strong><small>THE LOOSE CANNON — WANTED</small></div>
       </div>
-      <div class="impact-crack" id="impactCrack"></div>
-      <div class="missile" id="missile" aria-hidden="true">
-        <svg viewBox="0 0 150 54" role="img" aria-label="Míssil estilizado">
-          <defs>
-            <linearGradient id="rocketBody" x1="0" x2="1"><stop offset="0" stop-color="#ff477e"/><stop offset=".5" stop-color="#ff9b60"/><stop offset="1" stop-color="#ffd17b"/></linearGradient>
-            <linearGradient id="rocketFire" x1="0" x2="1"><stop offset="0" stop-color="#ff3c78" stop-opacity="0"/><stop offset="1" stop-color="#ffe08c"/></linearGradient>
-          </defs>
-          <path d="M0 27 L55 13 L55 41 Z" fill="url(#rocketFire)" />
-          <path d="M42 27 Q62 4 99 13 L123 27 L99 41 Q62 50 42 27Z" fill="url(#rocketBody)" stroke="#1d2434" stroke-width="3" />
-          <path d="M93 14 L106 3 L112 17Z M93 40 L106 51 L112 37Z" fill="#47e5e8" stroke="#1d2434" stroke-width="2" />
-          <path d="M120 27 L140 27 L130 20Z" fill="#f8e5bf" stroke="#1d2434" stroke-width="2" />
-          <circle cx="80" cy="27" r="7" fill="#132035" stroke="#47e5e8" stroke-width="3" />
-        </svg>
-      </div>
-      <div class="explosion" id="explosion"><span></span><i></i><b></b></div>
-      <div class="intro-sparks" id="introSparks"></div>
+      <div class="intro-cross intro-cross-one">+</div><div class="intro-cross intro-cross-two">+</div>
+      <div class="intro-stamp">HIGH<br/>RISK</div>
+      <div class="intro-flash"></div>
     </div>
-    <div class="intro-caption"><span class="tiny-label">ZAUN // 01:00 AM</span><span>UMA EXPLOSÃO DE PERSONALIDADE</span></div>
+    <div class="intro-caption"><span class="tiny-label">ZAUN // CONFIDENTIAL RECORD</span><span>THE CITY'S WORST NIGHTMARE</span></div>
     <button class="skip-intro" id="skipIntro" type="button">PULAR INTRO <span>↗</span></button>
   </div>
 
   <div class="site-shell" id="siteShell">
     <div class="ambient ambient-pink"></div>
     <div class="ambient ambient-blue"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Jinx Chaos Archive início">
         <span class="brand-mark">J<span>!</span></span>
@@ -87,7 +72,7 @@
           <div class="hero-visual reveal">
             <div class="hero-frame"></div>
             <div class="hero-image-wrap">
-              <img class="hero-image" src="https://image-2.uhdpaper.com/wallpaper/arcane-jinx-4k-wallpaper-uhdpaper.com-104%402%40c.jpg" alt="Jinx em um retrato sombrio da série Arcane" fetchpriority="high" />
+              <img class="hero-image" src="assets/jinx-mugshot.png" alt="Jinx em uma foto policial de identificação de Zaun" fetchpriority="high" />
             </div>
             <div class="hero-stamp stamp-top">PROPERTY OF<br/>NO ONE</div>
             <div class="hero-stamp stamp-bottom">WANTED<br/><b>DEAD OR ALIVE</b></div>
@@ -254,6 +239,7 @@
       <span>© 2026 — CHAOS ARCHIVE / FAN PROJECT</span>
     </footer>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
