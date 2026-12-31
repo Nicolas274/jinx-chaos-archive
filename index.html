@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#060615" />
+    <meta
+      name="description"
+      content="De Powder à lenda de Zaun. Conheça a história de Jinx em Arcane e League of Legends, explore as habilidades e skins e compare os especialistas em 15 servidores."
+    />
+    <title>Jinx — O Gatilho Desenfreado</title>
+    <link rel="icon" href="assets/monkey.svg" />
+    <link rel="preload" as="image" href="assets/shimmer.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/jinx.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="ranking.js" defer></script>
+    <script src="content.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="intro.js" defer></script>
+  </head>
+  <body>
+    <svg
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="m7 4 13 8L7 20Z" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path
+          d="M12 6C10 4 5 3 2 4v15q5-1.5 10 1.5Q17 17.5 22 19V4q-6-1-10 2v14M6 8l3 1m6 0 3-1M6 12l3 1m6 0 3-1"
+        />
+      </symbol>
+      <symbol id="target" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="11" />
+        <path d="M16 0v9m0 14v9M0 16h9m14 0h9" />
+        <circle cx="16" cy="16" r="4" />
+      </symbol>
+      <symbol id="zaun" viewBox="0 0 32 32">
+        <path
+          d="m16 1 5 4-2 2v7l10 10-3 4H6l-3-4 10-10V7l-2-2zM8 21h16M6 6l3 7-6 6-2-8zm20 0-3 7 6 6 2-8zM12 25h8"
+        />
+      </symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+        <path d="M2 12h20" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4" /></symbol>
+      <symbol id="spark" viewBox="0 0 70 68">
+        <path fill="currentColor" stroke="none" d="M44 0 39 26 69 35 37 36 25 68 26 39 0 32 29 28Z" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#historia">Pular para a história</a>
+    <header>
+      <a class="brand" href="#inicio" aria-label="Jinx · Início"><img src="assets/monkey.svg" alt="" /></a>
+      <nav id="menu" aria-label="Seções">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#historia">História</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#skins">Skins</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#criador">Criador</a>
+      </nav>
+      <button id="sound" class="sound" aria-pressed="false" aria-label="Ativar som">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Som <b>off</b></span>
+      </button>
+      <button class="hamburger" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <i></i><i></i><i></i>
+      </button>
+    </header>
+    <audio id="track" loop preload="none" src="assets/zaun.mp3"></audio>
+    <main>
+      <section id="inicio" class="hero" data-scene="0" aria-label="Jinx, de League of Legends">
+        <div class="scenery">
+          <div class="portrait main-portrait">
+            <img
+              src="assets/shimmer.webp"
+              fetchpriority="high"
+              alt="Jinx encara a câmera por trás de sua arma em Arcane."
+            />
+          </div>
+          <div class="portrait">
+            <img
+              src="assets/rebellion.jpg"
+              alt="Jinx diante de uma parede grafitada de Zaun."
+              fetchpriority="low"
+            />
+          </div>
+          <div class="portrait">
+            <img
+              src="assets/pistol.webp"
+              alt="Jinx com sua pistola no esconderijo, em Arcane."
+              fetchpriority="low"
+            />
+          </div>
+        </div>
+        <div class="scrim"></div>
+        <canvas id="dust" aria-hidden="true"></canvas>
+        <img class="side-art" alt="" src="assets/marks.svg" />
+        <div class="lockup">
+          <h1><img src="assets/jinx.svg" width="745" height="390" alt="Jinx" /></h1>
+          <p class="epithet">O Gatilho Desenfreado</p>
+          <div class="actions">
+            <a href="#historia" class="paint"
+              ><svg><use href="#book" /></svg>Explorar história</a
+            >
+            <button id="replay" class="replay">
+              <span
+                ><svg><use href="#play" /></svg></span
+              >Ver abertura
+            </button>
+          </div>
+        </div>
+        <div class="hero-bar">
+          <div class="meta">
+            <span
+              ><svg><use href="#zaun" /></svg>Zaun</span
+            ><span
+              ><svg><use href="#target" /></svg>Atiradora</span
+            >
+          </div>
+          <a href="#historia" class="scroll"><i></i>Role para explorar</a>
+          <div class="stills" role="group" aria-label="Escolher imagem de capa">
+            <button aria-label="Capa 1, olhar de Jinx" aria-pressed="true">
+              <img src="assets/shimmer.webp" alt="" />
+            </button>
+            <button aria-label="Capa 2, grafites de Zaun" aria-pressed="false">
+              <img src="assets/rebellion.jpg" alt="" />
+            </button>
+            <button aria-label="Capa 3, o esconderijo" aria-pressed="false">
+              <img src="assets/pistol.webp" alt="" />
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="historia" class="chapter lore">
+        <div class="container split">
+          <figure class="story-photo reveal">
+            <img src="assets/powder.webp" alt="Powder abraçada a Vi" loading="lazy" id="story-image" />
+            <figcaption>Powder &amp; Vi</figcaption>
+          </figure>
+          <div class="story-copy reveal">
+            <div class="kicker">Das ruas de Zaun</div>
+            <h2>História</h2>
+            <div class="story-switch" role="group" aria-label="Universo da história">
+              <button aria-pressed="true">Arcane</button
+              ><button aria-pressed="false">League of Legends</button>
+            </div>
+            <div class="story-pages" aria-live="polite"></div>
+            <div class="pager">
+              <button id="story-prev" class="square" aria-label="Capítulo anterior">
+                <svg><use href="#back" /></svg>
+              </button>
+              <div id="chapters" role="group" aria-label="Escolher capítulo"></div>
+              <button id="story-next" class="square" aria-label="Próximo capítulo">
+                <svg><use href="#next" /></svg>
+              </button>
+            </div>
+            <p class="footnote" id="spoilers">Contém spoilers das duas temporadas de <i>Arcane</i>.</p>
+          </div>
+        </div>
+      </section>
+      <section id="habilidades" class="chapter abilities">
+        <div class="container split">
+          <div class="ability-text reveal">
+            <div class="kicker">Arsenal da Jinx</div>
+            <h2>Habilidades</h2>
+            <div id="spells" role="group" aria-label="Escolher habilidade"></div>
+            <div id="spell-info" aria-live="polite"></div>
+          </div>
+          <div class="arsenal-art reveal">
+            <img loading="lazy" src="assets/skins/0.jpg" alt="Jinx com o lança-mísseis Fishbones" />
+            <svg class="stars"><use href="#spark" /></svg><img class="toy" src="assets/monkey.svg" alt="" />
+          </div>
+        </div>
+      </section>
+      <section id="skins" class="showroom" aria-labelledby="skin-title">
+        <div class="splash">
+          <img id="splash" src="assets/skins/60.jpg" alt="Jinx Fragmentada de Arcane" loading="lazy" />
+        </div>
+        <div class="container">
+          <div class="skin-heading">
+            <div>
+              <div class="kicker">Galeria de visuais</div>
+              <h2 id="skin-title">Skins</h2>
+            </div>
+            <button class="square" id="expand-art" aria-label="Ampliar ilustração">
+              <svg><use href="#expand" /></svg>
+            </button>
+          </div>
+          <div class="skin-info" aria-live="polite">
+            <h3></h3>
+            <p></p>
+          </div>
+          <div class="gallery">
+            <div class="pager">
+              <button class="square" id="skin-prev" aria-label="Skin anterior">
+                <svg><use href="#back" /></svg>
+              </button>
+              <span class="count"></span>
+              <button class="square" id="skin-next" aria-label="Próxima skin">
+                <svg><use href="#next" /></svg>
+              </button>
+            </div>
+            <div id="thumbnails" role="group" aria-label="Escolher skin"></div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter leaderboard" id="ranking">
+        <div class="container reveal">
+          <div class="kicker">Especialistas com Jinx</div>
+          <div class="table-title">
+            <h2>Ranking</h2>
+            <label class="region"
+              ><svg><use href="#globe" /></svg
+              ><select aria-label="Servidor" id="region">
+                <option value="all">Mundo todo</option></select
+              ><svg><use href="#next" /></svg
+            ></label>
+          </div>
+          <p>Classificação por partidas com a Jinx em Diamante II ou superior.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Jogador</th>
+                  <th>Servidor</th>
+                  <th>Elo</th>
+                  <th>Jogos</th>
+                  <th>KDA</th>
+                  <th>Vitórias</th>
+                </tr>
+              </thead>
+              <tbody id="ranks"></tbody>
+            </table>
+          </div>
+          <div class="rankbar">
+            <p class="footnote">
+              Fonte
+              <a
+                id="rank-source"
+                href="https://op.gg/pt/lol/leaderboards/champions/jinx?region=br"
+                target="_blank"
+                rel="noopener"
+                >OP.GG</a
+              >
+              · Dados de 30/12/2026<br /><span id="scope"></span>
+            </p>
+            <div class="pager">
+              <button id="rank-prev" class="square" aria-label="Página anterior">
+                <svg><use href="#back" /></svg>
+              </button>
+              <span id="page" aria-live="polite"></span>
+              <button id="rank-next" class="square" aria-label="Próxima página">
+                <svg><use href="#next" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter creator" id="criador">
+        <div class="container split">
+          <div class="bio reveal">
+            <div class="kicker">Sobre o criador</div>
+            <h2>Nícolas<br />Carvalho</h2>
+            <p class="name">KhaoZ<span>#0501</span></p>
+            <p>
+              Sou desenvolvedor e main Jinx. Uma disputa entre amigos para ver quem fazia o melhor site
+              virou meu jeito de treinar design e programação com IA. Escolher a campeã foi a parte fácil.
+            </p>
+            <div class="profiles">
+              <a
+                class="paint"
+                href="https://op.gg/pt/lol/summoners/br/KhaoZ-0501"
+                target="_blank"
+                rel="noopener"
+                ><svg><use href="#target" /></svg>Meu OP.GG</a
+              >
+              <a class="github" href="https://github.com/Nicolas274" target="_blank" rel="noopener"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M12 .4a12 12 0 0 0-3.8 23.39c.6.1.82-.26.82-.58V21c-3.34.72-4-1.42-4-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.1-.74.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.81 1.3 3.5 1 .1-.77.41-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.12-.3-.54-1.52.12-3.18 0 0 1.01-.33 3.3 1.23a11.42 11.42 0 0 1 6 0c2.29-1.56 3.29-1.23 3.29-1.23.67 1.66.25 2.88.13 3.18.77.84 1.23 1.92 1.23 3.23 0 4.61-2.8 5.63-5.48 5.93.44.37.82 1.09.82 2.2v3.3c0 .32.22.69.83.57A12 12 0 0 0 12 .4Z"
+                  /></svg
+                >GitHub</a
+              >
+            </div>
+          </div>
+          <img
+            class="mug reveal"
+            src="assets/mugshot.webp"
+            loading="lazy"
+            alt="Ilustração de Jinx segurando uma placa da polícia de Zaun"
+          />
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container">
+        <p>
+          Projeto de fã independente, sem vínculo ou endosso da Riot Games ou da Netflix. League of Legends
+          e Jinx pertencem à Riot Games.
+        </p>
+        <button id="credits">Créditos</button><a href="#inicio">Voltar ao topo</a>
+      </div>
+    </footer>
+    <dialog id="about">
+      <button class="square close" aria-label="Fechar créditos">
+        <svg><use href="#x" /></svg>
+      </button>
+      <h3>Créditos e fontes</h3>
+      <p>
+        Design e desenvolvimento por Nícolas Carvalho, com auxílio de IA. Letreiro, grafites, trilha
+        instrumental e abertura criados para este projeto.
+      </p>
+      <p>
+        <a href="https://www.leagueoflegends.com/pt-br/champions/jinx/">Riot Games</a> · Biografia do
+        <a href="https://universe.leagueoflegends.com/pt_BR/champion/jinx/">Universo de League of Legends</a
+        >, habilidades, ilustrações e ícones do Data Dragon 16.24.1. Tipografia Beaufort for LoL e Spiegel.
+      </p>
+      <p>
+        <a href="https://www.netflix.com/title/81435684">Arcane</a> · Riot Games,
+        <a href="https://forticheprod.com/portfolio/arcane-season-2/">Fortiche Production</a> e Netflix.
+        Capas via <a href="https://wall.alphacoders.com/big.php?i=1388438">Wallpaper Abyss</a> e
+        <a
+          href="https://en.as.com/meristation/news/good-news-for-arcane-fans-riot-confirms-brutally-exciting-new-release-n/"
+          >Meristation</a
+        >.
+      </p>
+      <p>
+        <a href="https://op.gg/pt/lol/leaderboards/champions/jinx?region=br">OP.GG</a> · A classificação
+        mundial reúne as 50 primeiras contas de cada um dos 15 servidores listados. Em caso de empate em
+        jogos, as vitórias em percentual definem a ordem. Os dados são um recorte estático.
+      </p>
+      <p>A frase de Jinx Clássica vem do Universo de League of Legends. As outras são falas de fã escritas para a galeria.</p>
+    </dialog>
+    <dialog id="lightbox">
+      <button class="square close" aria-label="Fechar ilustração">
+        <svg><use href="#x" /></svg>
+      </button>
+      <img alt="" />
+      <p></p>
+    </dialog>
+    <div id="intro" hidden>
+      <canvas id="burst" aria-hidden="true"></canvas>
+      <button id="skip">
+        Pular abertura <svg><use href="#next" /></svg>
+      </button>
+    </div>
+  </body>
+</html>
